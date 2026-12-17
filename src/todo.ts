@@ -63,4 +63,26 @@ export class TodoManager {
   //   Start your block with   // ----- Person X: what you built -----
   //   End your block with     // ----- end of Person X -----
   //   (the end line keeps your code in one piece when Git merges it)
+
+  // ----- Person A: add / bulk add -----
+  add(title: string, priority: Priority = "medium"): Todo {
+    const cleanTitle = title.trim();
+    if (cleanTitle === "") {
+      throw new Error("Title cannot be empty");
+    }
+    const todo: Todo = { id: this.nextId, title: cleanTitle, done: false, priority };
+    this.nextId++;
+    this.todos.push(todo);
+    return todo;
+  }
+
+  addMany(titles: string[]): Todo[] {
+    const added: Todo[] = [];
+    for (const title of titles) {
+      if (title.trim() === "") continue;
+      added.push(this.add(title));
+    }
+    return added;
+  }
+  // ----- end of Person A -----
 }
